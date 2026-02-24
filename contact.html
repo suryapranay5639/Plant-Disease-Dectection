@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Contact Expert</title>
+</head>
+<body>
+    <nav style="background: #2d5a27; padding: 15px; text-align: center; margin-bottom: 30px;">
+        <a href="/" style="color: white; margin: 0 20px; text-decoration: none; font-weight: bold;">🏠 Home</a>
+        <a href="/encyclopedia" style="color: white; margin: 0 20px; text-decoration: none; font-weight: bold;">📚 Encyclopedia</a>
+        <a href="/contact_expert" style="color: white; margin: 0 20px; text-decoration: none; font-weight: bold;">📞 Contact Expert</a>
+    </nav>
+
+    <div class="container">
+        {% if success %}
+            <h2 style="color: #27ae60;">Message Sent! / సందేశం పంపబడింది!</h2>
+            <p>An expert will contact you soon. / త్వరలో ఒక నిపుణుడు మిమ్మల్ని సంప్రదిస్తారు.</p>
+            <a href="/" class="upload-btn" style="text-decoration:none;">Back to Home</a>
+        {% else %}
+            <h1>Contact Agricultural Expert</h1>
+            <h2>వ్యవసాయ నిపుణుడిని సంప్రదించండి</h2>
+            <form action="/contact_expert" method="post" style="text-align: left;">
+                <label>Name / పేరు:</label>
+                <input type="text" name="name" required style="width:100%; padding:10px; margin:10px 0;">
+                
+                <label>Phone Number / ఫోన్ నంబర్:</label>
+                <input type="tel" name="phone" required style="width:100%; padding:10px; margin:10px 0;">
+                
+                <label>Describe Issue / సమస్యను వివరించండి:</label>
+                <textarea name="issue" rows="4" style="width:100%; padding:10px; margin:10px 0;"></textarea>
+                
+                <button type="submit" class="upload-btn">Send Details / వివరాలను పంపండి</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

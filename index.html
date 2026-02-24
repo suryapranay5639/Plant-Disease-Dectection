@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>AI Plant Doctor</title>
+</head>
+<body>
+    <div class="container">
+        <img src="https://cdn-icons-png.flaticon.com/512/2913/2913520.png" width="100" style="margin-bottom: 20px;">
+        <h1>AI Plant Doctor</h1>
+        <p>Upload a photo of your leaf for instant diagnosis</p>
+        
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" id="file" hidden onchange="this.form.submit()">
+            <label for="file" class="upload-btn">
+                📸 Take Photo / అప్లోడ్ చేయండి
+            </label>
+        </form>
+    
+    <div style="margin-bottom: 20px;">
+        <label for="crop_type">Select Crop / పంటను ఎంచుకోండి:</label>
+        <select name="crop_type" id="crop_type" class="upload-btn" style="background: white; color: #333; border: 1px solid #ccc;">
+            <option value="all">All Crops (AI Decides)</option>
+            <option value="Rice">Rice (వరి)</option>
+            <option value="Corn">Corn (మొక్కజొన్న)</option>
+            <option value="Tomato">Tomato (టమాటా)</option>
+            <option value="Potato">Potato (బంగాళదుంప)</option>
+        </select>
+    </div>
+    
+    <div style="margin-top: 30px; display: flex; justify-content: space-around;">
+        <a href="/encyclopedia" style="text-decoration:none; color: #555;">📖 Knowledge Base</a>
+        <a href="/history" style="text-decoration:none; color: #555;">🕒 Recent Scans</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Disease Encyclopedia</title>
+</head>
+<body>
+    <div class="container" style="max-width: 900px;">
+        <h1>Plant Disease Encyclopedia / సస్యరక్షణ విజ్ఞాన సర్వస్వం</h1>
+        <p>Browse diseases and their treatments / తెగుళ్లు మరియు వాటి నివారణ మార్గాలను తెలుసుకోండి</p>
+        
+        {% for key, detail in diseases.items() %}
+        <div class="info-card">
+            <h2 style="color: #2d5a27;">{{ detail.title }}</h2>
+            <p><strong>Organic:</strong> {{ detail.org_en }} ({{ detail.org_te }})</p>
+            <hr>
+        </div>
+        {% endfor %}
+        
+        <a href="/" class="upload-btn" style="text-decoration:none;">Back to Home</a>
+    </div>
+</body>
+</html>

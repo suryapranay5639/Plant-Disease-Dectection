@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; background-color: #f8f9fa; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #28a745; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .img-thumb { width: 100px; height: auto; border-radius: 5px; }
+        .back-link { display: block; margin-top: 20px; color: #28a745; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>User Prediction History</h2>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Predicted Disease</th>
+            <th>Confidence</th>
+            <th>Date & Time</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td><img src="{{ record[1] }}" class="img-thumb"></td>
+            <td>{{ record[2] }}</td>
+            <td>{{ record[3] }}%</td>
+            <td>{{ record[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/" class="back-link">← Back to Home</a>
+</body>
+</html>

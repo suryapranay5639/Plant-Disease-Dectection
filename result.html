@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Analysis Result / విశ్లేషణ ఫలితం</title>
+    <style>
+        /* Confidence Meter Styles */
+        .meter-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            width: 100%;
+            margin: 10px 0 20px 0;
+            overflow: hidden;
+        }
+        .meter-fill {
+            background: linear-gradient(to right, #4caf50, #2e7d32);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+        .low-confidence { background: linear-gradient(to right, #f1c40f, #e67e22) !important; }
+
+        .result-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* Print formatting */
+        @media print {
+            nav, .no-print, .upload-btn { display: none !important; }
+            body { background: white; }
+            .container { box-shadow: none; width: 100%; margin: 0; padding: 0; }
+            .info-card { border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="no-print">
+        <a href="/">🏠 Home / హోమ్</a>
+        <a href="/history">📜 History / చరిత్ర</a>
+        <a href="/encyclopedia">📖 Knowledge / విజ్ఞానం</a>
+    </nav>
+
+    <div class="container">
+        {% if "healthy" in prediction.lower() %}
+            <div class="status-badge" style="background-color: #27ae60;">Safe / సురక్షితం</div>
+            <h1 style="color: #27ae60; margin-top: 5px;">Healthy Plant / ఆరోగ్యకరమైన మొక్క</h1>
+        {% else %}
+            <div class="status-badge" style="background-color: #e74c3c;">Warning / హెచ్చరిక</div>
+            <h1 style="color: #c0392b; margin-top: 5px;">Disease Detected / తెగులు గుర్తించబడింది</h1>
+        {% endif %}
+
+        <h2 style="color: #333;">{{ info.title }}</h2>
+
+        <div style="background: #fff8e1; border: 1px solid #ffe082; padding: 15px; border-radius: 10px; margin: 20px 0; text-align: left;">
+            <p style="color: #856404; font-weight: bold; margin: 0;">
+                ⚠️ Check Plant Type / మొక్క రకాన్ని తనిఖీ చేయండి
+            </p>
+            <p style="font-size: 0.9rem; margin: 5px 0;">
+                The AI thinks this is <b>{{ prediction.split('__')[0] }}</b>. If this is actually <b>Rice (వరి)</b>, the diagnosis below might be wrong.
+            </p>
+        </div>
+
+        <div style="text-align: left; margin: 10px 0;">
+            <strong>Confidence / ఖచ్చితత్వం: {{ confidence }}%</strong>
+            <div class="meter-container">
+                <div class="meter-fill {{ 'low-confidence' if confidence < 70 else '' }}" 
+                     style="width: {{ confidence }}%;"></div>
+            </div>
+        <div class="no-print" style="margin-top: 20px; padding: 15px; background: #fdf2f2; border-radius: 10px; border: 1px solid #fecaca;">
+            <p style="color: #991b1b; font-size: 0.9rem; margin: 0;">
+                <strong>AI got it wrong? / AI తప్పుగా గుర్తించిందా?</strong><br>
+                If this isn't {{ prediction }}, please try taking a photo closer to the leaf with better light.
+            </p>
+            <button onclick="location.href='/'" style="margin-top: 10px; background: #991b1b; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">
+                Try Again / మళ్ళీ ప్రయత్నించండి
+            </button>
+        </div>
+        </div>
+
+        <img src="{{ image_path }}" class="result-img">
+
+        <div class="info-card">
+            <h3 style="color: #2d5a27; border-bottom: 2px solid #f0f0f0; padding-bottom: 5px;">
+                Description / వివరణ:
+            </h3>
+            <p><strong>English:</strong> {{ info.desc_en }}</p>
+            <p><strong>తెలుగు:</strong> {{ info.desc_te }}</p>
+
+            {% if "healthy" not in prediction.lower() %}
+                <h3 style="color: #e67e22; border-bottom: 2px solid #f0f0f0; padding-bottom: 5px; margin-top: 20px;">
+                    Remedy / నివారణ చర్యలు:
+                </h3>
+                <p><strong>Organic (సేంద్రియ):</strong> {{ info.org_te }}</p>
+                <p><strong>Chemical (రసాయన):</strong> {{ info.chem_te }}</p>
+            {% endif %}
+        </div>
+
+        <div class="no-print" style="margin-top: 30px; display: flex; flex-direction: column; gap: 12px;">
+            
+            <button onclick="window.print()" class="upload-btn" style="background: #34495e; cursor: pointer;">
+                🖨️ Save as PDF / రిపోర్ట్ సేవ్ చేయండి
+            </button>
+
+            <a href="https://wa.me/91XXXXXXXXXX?text=I%20need%20help%20with%20{{ prediction }}" 
+               class="upload-btn" style="background: #25D366; text-decoration: none;">
+                💬 WhatsApp Expert / నిపుణుడి సలహా
+            </a>
+
+            <a href="/" style="color: #666; text-decoration: none; margin-top: 10px;">
+                ← Scan Another Leaf / మరో ఆకును పరీక్షించండి
+            </a>
+        </div>
+    </div>
+
+    <footer class="no-print" style="text-align: center; color: #888; margin-bottom: 20px;">
+        AI Plant Disease Detector - Helping Farmers with Technology
+    </footer>
+</body>
+</html>
